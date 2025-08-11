@@ -1,146 +1,170 @@
-// popup.js - ポップアップの制御スクリプト
+// popup.js - QuickSearch Plus 設定画面スクリプト
+console.log('QuickSearch Plus: 設定画面が読み込まれました');
 
-document.addEventListener('DOMContentLoaded', function() {
-  loadSettings();
+// DOM読み込み完了時の初期化
+document.addEventListener('DOMContentLoaded', async function() {
+  console.log('QuickSearch Plus: 設定画面の初期化を開始');
+  
+  // 設定を読み込んで表示
+  await loadSettings();
+  
+  // イベントリスナーを設定
+  setupEventListeners();
+  
+  console.log('QuickSearch Plus: 設定画面の初期化が完了');
 });
 
-// 設定を読み込んで表示
+// 設定を読み込む関数
 async function loadSettings() {
-  const result = await chrome.storage.sync.get('searchSetting');
-  const searchSetting = result.searchSetting || {
-    title: "Google検索",
-    url: "https://www.google.com/search?q="
-  };
-  
-  displayUrl(searchSetting);
+  try {
+    console.log('QuickSearch Plus: 設定を読み込み中...');
+    
+    const result = await chrome.storage.sync.get('searchSetting');
+    const searchSetting = result.searchSetting || {
+      title: "Google検索",
+      url: "https://www.google.com/search?q="
+    };
+    
+    console.log('QuickSearch Plus: 読み込んだ設定:', searchSetting);
+    
+    // フォームに値を設定
+    const titleInput = document.getElementById('titleInput');
+    const urlInput = document.getElementById('urlInput');
+    
+    if (titleInput && urlInput) {
+      titleInput.value = searchSetting.title;
+      urlInput.value = searchSetting.url;
+      console.log('QuickSearch Plus: フォームに設定を反映しました');
+    }
+    
+  } catch (error) {
+    console.error('QuickSearch Plus: 設定読み込みエラー:', error);
+    showMessage('設定の読み込みに失敗しました', 'error');
+  }
 }
 
-// URL設定を表示
-function displayUrl(setting) {
-  const urlList = document.getElementById('urlList');
-  urlList.innerHTML = '';
-  
-  const urlItem = document.createElement('div');
-  urlItem.className = 'url-item';
-  
-  urlItem.innerHTML = `
-    <div class="url-header">
-      <span class="url-title">検索エンジン名:</span>
-    </div>
-    <input type="text" id="titleInput" class="url-input" value="${escapeHtml(setting.title)}" 
-           placeholder="例: Google検索" style="margin-bottom: 10px;">
-    
-    <div class="url-header">
-      <span class="url-title">検索URL:</span>
-    </div>
-    <input type="text" id="urlInput" class="url-input" value="${escapeHtml(setting.url)}" 
-           placeholder="例: https://www.google.com/search?q=">
-    
-    <div style="margin-top: 15px; padding: 10px; background: #e8f5e8; border-radius: 5px; font-size: 12px;">
-      <strong>💡 ヒント:</strong> URLの末尾に検索語が自動で追加されます
-    </div>
-  `;
-  
-  urlList.appendChild(urlItem);
-  
-  // イベントリスナーを追加
+// イベントリスナーを設定する関数
+function setupEventListeners() {
   const titleInput = document.getElementById('titleInput');
   const urlInput = document.getElementById('urlInput');
   
-  titleInput.addEventListener('input', function() {
-    updateTitle(this.value);
-  });
+  if (!titleInput || !urlInput) {
+    console.error('QuickSearch Plus: フォーム要素が見つかりません');
+    return;
+  }
   
-  titleInput.addEventListener('blur', function() {
-    showSaveMessage();
+  // リアルタイム保存（入力時）
+  titleInput.addEventListener('input', function() {
+    console.log('QuickSearch Plus: タイトルが変更されました:', this.value);
+    saveSettings();
   });
   
   urlInput.addEventListener('input', function() {
-    updateUrl(this.value);
+    console.log('QuickSearch Plus: URLが変更されました:', this.value);
+    saveSettings();
+  });
+  
+  // フォーカスが離れた時の保存確認
+  titleInput.addEventListener('blur', function() {
+    showMessage('設定を保存しました');
   });
   
   urlInput.addEventListener('blur', function() {
-    showSaveMessage();
+    showMessage('設定を保存しました');
   });
+  
+  console.log('QuickSearch Plus: イベントリスナーを設定しました');
 }
 
-// HTMLエスケープ関数
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-// タイトルを更新
-async function updateTitle(newTitle) {
+// 設定を保存する関数
+async function saveSettings() {
   try {
-    const result = await chrome.storage.sync.get('searchSetting');
-    const searchSetting = result.searchSetting || {};
+    const titleInput = document.getElementById('titleInput');
+    const urlInput = document.getElementById('urlInput');
     
-    searchSetting.title = newTitle;
+    if (!titleInput || !urlInput) {
+      console.error('QuickSearch Plus: フォーム要素が見つかりません');
+      return;
+    }
+    
+    const searchSetting = {
+      title: titleInput.value.trim() || "Google検索",
+      url: urlInput.value.trim() || "https://www.google.com/search?q="
+    };
+    
     await chrome.storage.sync.set({ searchSetting });
-    console.log('タイトル保存完了:', newTitle);
+    console.log('QuickSearch Plus: 設定を保存しました:', searchSetting);
+    
   } catch (error) {
-    console.error('タイトル保存エラー:', error);
+    console.error('QuickSearch Plus: 設定保存エラー:', error);
+    showMessage('設定の保存に失敗しました', 'error');
   }
 }
 
-// URL を更新
-async function updateUrl(newUrl) {
-  try {
-    const result = await chrome.storage.sync.get('searchSetting');
-    const searchSetting = result.searchSetting || {};
-    
-    searchSetting.url = newUrl;
-    await chrome.storage.sync.set({ searchSetting });
-    console.log('URL保存完了:', newUrl);
-  } catch (error) {
-    console.error('URL保存エラー:', error);
-  }
-}
-
-// 保存完了メッセージを表示
-function showSaveMessage() {
+// メッセージを表示する関数
+function showMessage(text, type = 'success') {
   // 既存のメッセージがあれば削除
-  const existingMessage = document.getElementById('saveMessage');
+  const existingMessage = document.querySelector('.save-message');
   if (existingMessage) {
     existingMessage.remove();
   }
   
-  // 保存完了メッセージを表示
+  // 新しいメッセージを作成
   const message = document.createElement('div');
-  message.id = 'saveMessage';
-  message.style.cssText = `
-    position: fixed;
-    top: 10px;
-    right: 10px;
-    background: #4CAF50;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 4px;
-    font-size: 12px;
-    z-index: 1000;
-  `;
-  message.textContent = '✓ 保存しました';
+  message.className = 'save-message';
+  message.textContent = type === 'success' ? '✓ ' + text : '⚠ ' + text;
+  
+  if (type === 'error') {
+    message.style.background = '#dc3545';
+  }
+  
   document.body.appendChild(message);
   
-  // 2秒後にメッセージを削除
+  // 3秒後に自動削除
   setTimeout(() => {
     if (message && message.parentNode) {
       message.remove();
     }
-  }, 2000);
+  }, 3000);
+  
+  console.log(`QuickSearch Plus: メッセージを表示: ${text}`);
 }
 
-// グローバル関数として定義（不要になったが念のため残す）
-window.updateTitle = updateTitle;
-window.updateUrl = updateUrl;
-
-// デバッグ用：現在の設定を確認する関数
-async function checkCurrentSettings() {
-  const result = await chrome.storage.sync.get('searchSetting');
-  console.log('現在の設定:', result.searchSetting);
-}
-
-// デバッグ用関数をグローバルに
-window.checkCurrentSettings = checkCurrentSettings;
+// デバッグ用関数（グローバルに公開）
+window.debugQuickSearch = {
+  // 現在の設定を表示
+  showSettings: async function() {
+    const result = await chrome.storage.sync.get('searchSetting');
+    console.log('QuickSearch Plus: 現在の設定:', result.searchSetting);
+    return result.searchSetting;
+  },
+  
+  // 設定をリセット
+  resetSettings: async function() {
+    await chrome.storage.sync.set({
+      searchSetting: {
+        title: "Google検索",
+        url: "https://www.google.com/search?q="
+      }
+    });
+    console.log('QuickSearch Plus: 設定をリセットしました');
+    await loadSettings();
+  },
+  
+  // 拡張機能の状態を確認
+  checkStatus: function() {
+    console.log('QuickSearch Plus: 拡張機能の状態');
+    console.log('- Chrome API利用可能:', typeof chrome !== 'undefined');
+    console.log('- Storage API利用可能:', typeof chrome.storage !== 'undefined');
+    console.log('- Runtime API利用可能:', typeof chrome.runtime !== 'undefined');
+    console.log('- ContextMenus API利用可能:', typeof chrome.contextMenus !== 'undefined');
+  },
+  
+  // コンテキストメニューの再作成をトリガー
+  recreateMenus: function() {
+    if (typeof chrome !== 'undefined' && chrome.runtime) {
+      chrome.runtime.sendMessage({ action: 'recreateMenus' });
+      console.log('QuickSearch Plus: メニュー再作成をリクエストしました');
+    }
+  }
+};

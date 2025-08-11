@@ -1,23 +1,30 @@
 {
   "manifest_version": 3,
-  "name": "カスタム検索拡張",
+  "name": "QuickSearch Plus",
   "version": "1.0",
-  "description": "選択したテキストを事前設定したURLで検索する拡張機能",
+  "description": "選択したテキストを事前設定したURLで検索する拡張機能（Chrome/Edge対応）",
   "permissions": [
     "contextMenus",
     "tabs",
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "設定"
-  },
-  "icons": {
-    "16": "icon16.svg",
-    "48": "icon48.svg",
-    "128": "icon128.svg"
+    "default_title": "QuickSearch Plus 設定"
   }
 }

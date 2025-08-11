@@ -1,141 +1,238 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickSearch Plus 設定</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
     body {
-      width: 400px;
+      width: 420px;
+      max-height: 600px;
       padding: 20px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', 'Yu Gothic UI', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #ffffff;
+      color: #333;
     }
     
     .header {
       text-align: center;
       margin-bottom: 20px;
-      color: #333;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #4285F4;
     }
     
-    .url-item {
-      background: #f5f5f5;
+    .header h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #4285F4;
+      margin-bottom: 5px;
+    }
+    
+    .version {
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .instructions {
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+      border: 1px solid #b3d9ff;
       border-radius: 8px;
       padding: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .instructions h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1565C0;
       margin-bottom: 10px;
-      border: 1px solid #ddd;
-    }
-    
-    .url-item.disabled {
-      opacity: 0.6;
-      background: #fafafa;
-    }
-    
-    .url-header {
       display: flex;
       align-items: center;
-      margin-bottom: 10px;
     }
     
-    .url-header input[type="checkbox"] {
-      margin-right: 10px;
+    .instructions h2:before {
+      content: "💡";
+      margin-right: 5px;
     }
     
-    .url-title {
-      flex: 1;
-      font-weight: bold;
+    .feature {
+      margin-bottom: 8px;
+    }
+    
+    .feature-title {
+      font-weight: 600;
       color: #333;
     }
     
-    .url-input {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 12px;
+    .feature-desc {
+      color: #666;
+      font-size: 13px;
+      margin-left: 10px;
     }
     
-    .add-section {
-      background: #e8f5e8;
-      border-radius: 8px;
-      padding: 15px;
-      margin-top: 20px;
-      border: 1px solid #c3e6c3;
+    .settings-section {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #e9ecef;
     }
     
-    .add-section h3 {
-      margin: 0 0 10px 0;
-      color: #2d5016;
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .section-title:before {
+      content: "⚙️";
+      margin-right: 8px;
     }
     
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 15px;
     }
     
     .form-group label {
       display: block;
       margin-bottom: 5px;
-      font-weight: bold;
+      font-weight: 600;
       color: #333;
+      font-size: 13px;
     }
     
     .form-group input {
       width: 100%;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    
-    .button {
-      background: #4CAF50;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
+      padding: 10px 12px;
+      border: 2px solid #e9ecef;
+      border-radius: 6px;
       font-size: 14px;
+      transition: border-color 0.2s ease;
     }
     
-    .button:hover {
-      background: #45a049;
+    .form-group input:focus {
+      outline: none;
+      border-color: #4285F4;
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
     }
     
-    .delete-btn {
-      background: #f44336;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      padding: 5px 10px;
-      cursor: pointer;
+    .hint {
+      background: #fff9e6;
+      border: 1px solid #ffd700;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 15px;
       font-size: 12px;
-      margin-left: 10px;
+      color: #856404;
     }
     
-    .delete-btn:hover {
-      background: #da190b;
+    .hint:before {
+      content: "💡 ";
+      font-weight: bold;
     }
     
-    .instructions {
-      background: #f0f8ff;
-      border: 1px solid #b3d9ff;
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      color: #333;
+    .save-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .footer {
+      text-align: center;
+      padding-top: 15px;
+      border-top: 1px solid #e9ecef;
+      color: #666;
+      font-size: 12px;
+    }
+    
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28a745;
+      margin-right: 5px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <h2>QuickSearch Plus 設定</h2>
+    <h1>QuickSearch Plus</h1>
+    <div class="version">バージョン 1.0</div>
   </div>
   
   <div class="instructions">
-    <strong>使い方:</strong><br>
-    1. Webページで文字を選択<br>
-    2. 右クリック → 設定した検索名をクリック<br>
-    3. 新しいタブで検索結果が開く
+    <h2>使い方</h2>
+    <div class="feature">
+      <div class="feature-title">① 通常検索</div>
+      <div class="feature-desc">テキストを選択 → 右クリック → 設定した検索名をクリック</div>
+    </div>
+    <div class="feature">
+      <div class="feature-title">② 7桁数字検索</div>
+      <div class="feature-desc">ページで右クリック → 「ページ内の7桁数字を検索」をクリック</div>
+    </div>
   </div>
   
-  <div id="urlList"></div>
+  <div class="settings-section">
+    <div class="section-title">検索設定</div>
+    
+    <div class="form-group">
+      <label for="titleInput">検索エンジン名:</label>
+      <input type="text" id="titleInput" placeholder="例: Google検索" maxlength="30">
+    </div>
+    
+    <div class="form-group">
+      <label for="urlInput">検索URL:</label>
+      <input type="text" id="urlInput" placeholder="例: https://www.google.com/search?q=" maxlength="200">
+    </div>
+    
+    <div class="hint">
+      URLの末尾に検索語が自動で追加されます。よく使う検索サイト: Google、Amazon、YouTube、Twitter など
+    </div>
+  </div>
+  
+  <div class="footer">
+    <span class="status-indicator"></span>
+    設定は自動保存されます
+  </div>
   
   <script src="popup.js"></script>
 </body>
