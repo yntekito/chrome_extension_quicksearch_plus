@@ -1,0 +1,49 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4285F4;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#1E88E5;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#1976D2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1565C0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow2" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="4" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <radialGradient id="highlight" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.3);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- 背景円 -->
+  <circle cx="64" cy="64" r="60" fill="url(#grad3)" stroke="#0D47A1" stroke-width="4" filter="url(#shadow2)"/>
+  
+  <!-- ハイライト効果 -->
+  <circle cx="64" cy="64" r="56" fill="url(#highlight)"/>
+  
+  <!-- 虫眼鏡のレンズ -->
+  <circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="6"/>
+  
+  <!-- レンズ内の反射効果 -->
+  <circle cx="45" cy="45" r="18" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  
+  <!-- 虫眼鏡の柄 -->
+  <line x1="70" y1="70" x2="95" y2="95" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  
+  <!-- 柄の握り部分 -->
+  <circle cx="95" cy="95" r="6" fill="white"/>
+  
+  <!-- プラス記号 -->
+  <line x1="50" y1="35" x2="50" y2="65" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <line x1="35" y1="50" x2="65" y2="50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- 装飾的な要素 -->
+  <circle cx="85" cy="25" r="3" fill="white" opacity="0.8"/>
+  <circle cx="100" cy="35" r="2" fill="white" opacity="0.6"/>
+  <circle cx="25" cy="85" r="2" fill="white" opacity="0.6"/>
+  <circle cx="35" cy="100" r="1.5" fill="white" opacity="0.4"/>
+  
+  <!-- 検索を表現する小さな線 -->
+  <path d="M 75 20 Q 85 25 90 35" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M 20 75 Q 25 85 35 90" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+</svg>

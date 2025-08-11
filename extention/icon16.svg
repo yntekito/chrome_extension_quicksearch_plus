@@ -1,0 +1,21 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4285F4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1565C0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景円 -->
+  <circle cx="8" cy="8" r="7.5" fill="url(#grad1)" stroke="#0D47A1" stroke-width="1"/>
+  
+  <!-- 虫眼鏡のレンズ -->
+  <circle cx="6.5" cy="6.5" r="3" fill="none" stroke="white" stroke-width="1.5"/>
+  
+  <!-- 虫眼鏡の柄 -->
+  <line x1="8.8" y1="8.8" x2="12" y2="12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- プラス記号 -->
+  <line x1="6.5" y1="5" x2="6.5" y2="8" stroke="white" stroke-width="1.2"/>
+  <line x1="5" y1="6.5" x2="8" y2="6.5" stroke="white" stroke-width="1.2"/>
+</svg>

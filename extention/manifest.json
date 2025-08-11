@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "カスタム検索拡張",
+  "version": "1.0",
+  "description": "選択したテキストを事前設定したURLで検索する拡張機能",
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "設定"
+  },
+  "icons": {
+    "16": "icon16.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  }
+}
