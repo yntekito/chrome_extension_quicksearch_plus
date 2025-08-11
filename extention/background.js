@@ -49,9 +49,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       const selectedText = info.selectionText;
       const searchUrl = searchSetting.url + encodeURIComponent(selectedText);
       
-      // 新しいタブでURLを開く
+      // 新しいタブでURLを開く（現在のタブにフォーカスを残す）
       chrome.tabs.create({
-        url: searchUrl
+        url: searchUrl,
+        active: false  // バックグラウンドで開く
       });
     }
   }
